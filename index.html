@@ -176,6 +176,9 @@ body.tvon:not(.chathide) #chatToggle{bottom:calc(env(safe-area-inset-bottom) + 6
 body:not(.chathide) #micBtn{bottom:calc(max(14px,env(safe-area-inset-bottom)) + var(--kb) + 76px);width:38px;height:38px;font-size:15px;right:58px}
 body.tvon:not(.chathide) #micBtn{bottom:calc(env(safe-area-inset-bottom) + 66px)}
 #micBtn.listening{background:#ff3b57;opacity:1;animation:micPulse 1s ease-in-out infinite}
+body.listening *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;animation-play-state:paused!important}
+body.listening #micBtn{animation:micPulse 1s ease-in-out infinite!important}
+body.listening canvas{visibility:hidden}
 @keyframes micPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
 </style></head><body>
 <img class="bg on" id="bgA" src="https://is-home.pages.dev/assets/room-00-c.jpg" alt="">
@@ -288,25 +291,38 @@ const t=bub('…');setTimeout(()=>{t.remove();reply(v)},450)}
 /* Voice input (Tony 2026-12-21 05:55): tap 🎤, speak Chinese, transcript
    auto-sends and the English Lily reply plays by itself -- no typing, no
    extra tap. Website only; chat cards keep tap-to-play. */
-let recog=null,recogOn=false;
-function micStop(){recogOn=false;$('micBtn').classList.remove('listening');$('micBtn').textContent='🎤'}
+let recog=null,recogOn=false,recogTimer=null,recogSent=false,recogFailed=false;
+function micStop(){recogOn=false;clearTimeout(recogTimer);recogTimer=null;document.body.classList.remove('listening');const b=$('micBtn');b.classList.remove('listening');b.textContent='🎤';b.disabled=false;$('inp').placeholder='打字或按 🎤 說話，我用英文回你💖'}
+function micAbort(){if(recog){try{recog.onresult=recog.onerror=recog.onend=null;recog.abort()}catch(e){}recog=null}micStop()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&recogOn)micAbort()});
+addEventListener('pagehide',()=>{if(recogOn)micAbort()});
 $('micBtn').onclick=()=>{
-if(recogOn){try{recog.stop()}catch(e){}micStop();return}
+if(recogOn){try{recog.stop()}catch(e){micAbort()}return}
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 setChatHidden(false);
 if(!SR){bub('這台瀏覽器不支援語音輸入🎤 點輸入框，用鍵盤上的麥克風聽寫也可以，我一樣用英文回你💖');setTimeout(()=>$('inp').focus(),80);return}
-recog=new SR();recog.lang='zh-TW';recog.interimResults=true;recog.continuous=false;recog.maxAlternatives=1;
+/* Crash guard (Tony 2026-12-21 06:01 說話時當機): iOS audio session +
+   YouTube iframe + Lily + petals/backdrop blur compete while listening.
+   Pause heavy media, single-shot recognition, no interim DOM churn on iOS,
+   one send only, watchdog, release mic before Lily speaks. */
+try{if(honeyAudio)honeyAudio.pause()}catch(e){}
+try{pauseTV()}catch(e){}
+recogSent=false;recogFailed=false;
+recog=new SR();recog.lang='zh-TW';recog.continuous=false;recog.maxAlternatives=1;
+recog.interimResults=!/iPhone|iPad|iPod/.test(navigator.userAgent);
 let finalText='';
 recog.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];
 if(r.isFinal)finalText+=r[0].transcript;else interim+=r[0].transcript}
-$('inp').value=(finalText+interim).trim()};
-recog.onerror=e=>{micStop();
-if(e.error==='not-allowed'||e.error==='service-not-allowed')bub('麥克風被擋住了🎤 到瀏覽器設定允許麥克風，再按 🎤 說話給我聽💖');
-else if(e.error!=='aborted'&&e.error!=='no-speech')bub('我沒聽清楚🎤 再按一次 🎤，慢慢說給我聽💖')};
-recog.onend=()=>{const v=finalText.trim()||$('inp').value.trim();micStop();if(v)sendText(v)};
-recogOn=true;$('micBtn').classList.add('listening');$('micBtn').textContent='⏹';
-bub('我在聽，honey🎤 說中文就好，我用英文回你💖');
-try{recog.start()}catch(e){micStop();bub('語音輸入啟動不了🎤 先打字給我，我一樣用英文回你💖')}};
+if(interim)$('inp').value=(finalText+interim).trim()};
+recog.onerror=e=>{recogFailed=true;const err=e&&e.error;micStop();recog=null;
+if(err==='not-allowed'||err==='service-not-allowed')bub('麥克風被擋住了🎤 到瀏覽器設定允許麥克風，再按 🎤 說話給我聽💖');
+else if(err!=='aborted'&&err!=='no-speech')bub('我沒聽清楚🎤 再按一次 🎤，慢慢說給我聽💖')};
+recog.onend=()=>{const v=(finalText.trim()||$('inp').value.trim());const failed=recogFailed;micStop();recog=null;
+if(v&&!failed&&!recogSent){recogSent=true;$('inp').value='';setTimeout(()=>sendText(v),700)}};
+recogOn=true;document.body.classList.add('listening');$('micBtn').classList.add('listening');$('micBtn').textContent='⏹';
+$('inp').placeholder='我在聽，honey🎤 說中文就好…';
+recogTimer=setTimeout(()=>{if(recogOn){try{recog.stop()}catch(e){micAbort()}}},12000);
+try{recog.start()}catch(e){micAbort();bub('語音輸入啟動不了🎤 先打字給我，我一樣用英文回你💖')}};
 labels();preload('https://is-home.pages.dev/assets/'+BGS[1].file);fig.src='https://is-home.pages.dev/assets/'+FIGS[curFig].file;applyPos();labels();
 setTimeout(()=>honeySay('Hi honey💖 I missed you. Come sit with me by the fish🐠'),500);
 /* gestures: swipe background = next scene; figure: slow drag = move & stay,
