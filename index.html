@@ -1,0 +1,213 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Iˢ home girl</title>
+<meta name="description" content="Welcome to... Muse x iˢ home.">
+<meta name="theme-color" content="#f7b4c8">
+<link rel="icon" href="https://is-home.pages.dev/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="https://is-home.pages.dev/favicon.png">
+<link rel="apple-touch-icon" href="https://is-home.pages.dev/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Iˢ home girl">
+<meta property="og:title" content="Iˢ home girl">
+<meta property="og:description" content="Welcome to... Muse x iˢ home.">
+<meta property="og:url" content="https://twulab.github.io/is-home-girl/">
+<meta property="og:image" content="https://is-home.pages.dev/og-v3.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Iˢ home girl — Welcome to... Muse x iˢ home.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Iˢ home girl">
+<meta name="twitter:description" content="Welcome to... Muse x iˢ home.">
+<meta name="twitter:image" content="https://is-home.pages.dev/og-v3.jpg"><style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#f7eef2;overflow:hidden;font-family:-apple-system,"PingFang TC",sans-serif;color:#fff;touch-action:none}
+:root{--kb:0px}
+.bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:1;z-index:0;background:#e8d5c4;filter:none!important;mix-blend-mode:normal!important}
+.bg.on{opacity:1!important}
+
+#sakuraShade{position:fixed;inset:0;z-index:3;background:rgba(255,150,190,.14);opacity:0;transition:opacity 1.2s;pointer-events:none}
+#sakuraShade.on{opacity:1}
+#fig{position:fixed;z-index:21;left:0;bottom:82px;height:62vh;max-width:60vw;object-fit:contain;object-position:bottom;cursor:grab;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35));transition:left .55s cubic-bezier(.3,.8,.3,1),height .55s,bottom .55s,opacity .3s;user-select:none;-webkit-user-drag:none}
+#fig:active{cursor:grabbing}
+#fx{position:fixed;inset:0;pointer-events:none!important;z-index:25}
+#top{position:fixed;z-index:30;pointer-events:none;top:max(14px,env(safe-area-inset-top));left:14px;right:14px;display:flex;align-items:flex-start;gap:8px}
+#logo{font-size:24px;font-weight:800;text-shadow:0 2px 12px #000}#logo b{color:#ff3b57;font-size:16px;vertical-align:super}
+#chat{position:fixed;z-index:22;pointer-events:none;right:12px;bottom:calc(92px + var(--kb));width:min(58vw,330px);max-height:min(36vh,calc(100dvh - 190px - var(--kb)));transition:bottom .25s;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:4px;scrollbar-width:none;touch-action:pan-y}
+#chat::-webkit-scrollbar{display:none}
+.bub{pointer-events:auto;max-width:100%;padding:11px 14px;border-radius:18px;font-size:15px;line-height:1.55;backdrop-filter:blur(10px);animation:pop .35s}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+.her{align-self:flex-start;background:rgba(28,18,30,.62);border:1px solid rgba(255,255,255,.18);border-bottom-left-radius:6px}
+.her .who{font-size:11px;color:#ffb3c6;font-weight:700;margin-bottom:3px}
+.me{align-self:flex-end;background:#7fe7dc;color:#07332f;font-weight:600;border-bottom-right-radius:6px}
+#bar{position:fixed;z-index:23;left:12px;right:12px;bottom:calc(max(14px,env(safe-area-inset-bottom)) + var(--kb));display:flex;gap:10px;transition:bottom .25s}
+body.typing #fig{height:27vh!important;max-width:34vw!important;bottom:calc(78px + var(--kb))!important}
+/* Claude ref: TV stays put while typing, page does not push */
+body.typing #tvBar{display:none}
+body.typing #chat{bottom:calc(84px + var(--kb));width:min(54vw,300px);max-height:24vh}
+body.typing #bar{z-index:60}
+body.tvon #fig{height:50vh;max-width:52vw}
+#tv{position:fixed;z-index:20;left:14vw;right:auto;top:calc(max(14px,env(safe-area-inset-top)) + 104px);width:min(72vw,520px);transition:transform .3s;pointer-events:auto}
+#tvFrame{position:relative;background:rgba(16,14,28,.58);border:1px solid rgba(255,255,255,.48);border-radius:20px;padding:8px;backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25);box-shadow:0 22px 50px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.55),inset 0 0 0 1px rgba(255,255,255,.12),0 0 34px rgba(127,231,220,.18)}
+#tvScreen{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#3a2050,#120a1c 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:12px}
+#tvScreen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:auto}
+/* Landscape mode (Tony 2026-12-21 01:16 橫屏 too, Claude ref):
+   figure left / TV centre / chat right, input bar bottom, no overlap */
+@media (orientation:landscape){
+#logo{font-size:19px}
+#tvShow{top:max(10px,env(safe-area-inset-top));right:12px}
+#fig{left:1%!important;height:80vh;max-width:27vw;bottom:66px}
+body.tvon #fig{height:76vh;max-width:27vw}
+#tv{left:29vw;width:min(42vw,560px);top:max(10px,env(safe-area-inset-top))}
+#tvBar{width:100%}
+#chat{right:12px;bottom:72px;width:min(27vw,290px);max-height:54vh}
+#bar{left:12px;right:12px;bottom:max(10px,env(safe-area-inset-bottom))}
+body.typing #fig{height:42vh!important;max-width:24vw!important}
+body.typing #tv{left:29vw;width:min(34vw,440px);top:max(6px,env(safe-area-inset-top))}
+body.typing #chat{bottom:calc(70px + var(--kb));width:min(27vw,280px);max-height:26vh}
+}
+
+#tvScreen .t{font-size:17px;font-weight:800}#tvScreen .d{font-size:12.5px;color:rgba(255,255,255,.8);line-height:1.5}
+#tvBar{display:flex;gap:7px;margin-top:8px;margin-left:auto;width:min(64vw,430px)}
+#tvUrl{flex:1;min-width:0;background:rgba(20,12,24,.78);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:10px 14px;font-size:14px;color:#fff;outline:none;backdrop-filter:blur(8px)}
+#tvUrl::placeholder{color:rgba(255,255,255,.7)}
+#tvPlay{background:#ff3b57;color:#fff;border:0;border-radius:999px;padding:0 18px;font-size:14px;font-weight:800;cursor:pointer}
+#tvHide{position:absolute;top:-14px;right:-4px;min-width:64px;height:34px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(20,12,24,.9);color:#fff;font-size:14px;font-weight:800;cursor:pointer;z-index:6;padding:0 12px}
+#tvShow{position:fixed;z-index:60;right:12px;top:calc(max(14px,env(safe-area-inset-top)) + 52px);display:block;background:rgba(20,12,24,.75);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:9px 15px;font-size:14px;font-weight:700;cursor:pointer;backdrop-filter:blur(8px)}
+#inp{flex:1;background:rgba(24,14,24,.72);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:15px 20px;font-size:16px;color:#fff;outline:none;backdrop-filter:blur(10px)}
+#inp::placeholder{color:rgba(255,255,255,.75)}
+#send{background:#7fe7dc;color:#07332f;border:0;border-radius:999px;padding:0 26px;font-size:16px;font-weight:800;cursor:pointer}
+</style></head><body>
+<img class="bg on" id="bgA" src="https://is-home.pages.dev/assets/room-00-c.jpg" alt="">
+<div id="sakuraShade"></div>
+<div id="tv" style="display:none"><button id="tvHide" aria-label="關電視">📺 關</button><div id="tvFrame"><div id="tvScreen"></div></div><div id="tvBar"><input id="tvUrl" placeholder="貼新連結換歌…🎵"><button id="tvPlay">播放</button></div></div><button id="tvShow">📺 TV</button><img id="fig" alt="iˢ" draggable="false"><canvas id="fx"></canvas>
+<div id="top"><div id="logo">i<b>ˢ</b> Home</div></div>
+<div id="chat"></div>
+<div id="bar"><input id="inp" placeholder="跟 iˢ 說點什麼…"><button id="send">傳送</button></div>
+<script>
+const DATA={"bgs": [{"name": "豪宅客廳", "file": "room-00-c.jpg"}, {"name": "豪宅更衣室", "file": "room-01-c.jpg"}, {"name": "Loft廚房", "file": "room-02-c.jpg"}, {"name": "夕陽酒吧", "file": "room-03-c.jpg"}, {"name": "豪宅臥房", "file": "room-04-c.jpg"}, {"name": "豪宅書房", "file": "room-05-c.jpg"}, {"name": "榻榻米茶室", "file": "room-06-c.jpg"}, {"name": "玄關", "file": "room-07-c.jpg"}, {"name": "健身房", "file": "room-08-c.jpg"}, {"name": "遊戲間", "file": "room-09-c.jpg"}, {"name": "主浴", "file": "room-10-c.jpg"}, {"name": "主臥", "file": "room-11-c.jpg"}, {"name": "洗衣房", "file": "room-12-c.jpg"}, {"name": "豪宅車庫", "file": "room-13-c.jpg"}, {"name": "男主人更衣室", "file": "room-14-c.jpg"}, {"name": "客房", "file": "room-15-c.jpg"}, {"name": "梯廳", "file": "room-16-c.jpg"}, {"name": "儲藏間", "file": "room-17-c.jpg"}, {"name": "辦公", "file": "room-18-c.jpg"}, {"name": "工作坊", "file": "room-19-c.jpg"}, {"name": "AI指揮室", "file": "room-20-c.jpg"}, {"name": "櫻花花園", "file": "room-21-c.jpg"}, {"name": "櫻花泳池", "file": "room-22-c.jpg"}, {"name": "露台", "file": "room-23-c.jpg"}], "figs": [{"name": "比YA", "file": "fig-00.webp", "line": "傍晚比個 YA💖 換個景，今天收尾也要漂亮🌸"}, {"name": "指給你看", "file": "fig-01.webp", "line": "傍晚指給你看💖 換個景，好事在那邊🌸"}, {"name": "和服", "file": "fig-02.webp", "line": "換和服陪你💖 晚上慢慢來🌸"}, {"name": "T恤", "file": "fig-03.webp", "line": "T恤輕鬆陪你💖 不用拘束🌸"}, {"name": "吊帶褲", "file": "fig-04.webp", "line": "吊帶褲出門💖 陪你走走🌸"}, {"name": "吊帶性感", "file": "fig-05.webp", "line": "換個樣子給你驚喜💖 有沒有心動🌸"}, {"name": "吊帶側面", "file": "fig-06.webp", "line": "側面也好看💖 換個角度陪你🌸"}, {"name": "吊帶背影", "file": "fig-07.webp", "line": "背影猜猜我是誰💖 轉過來給你看🌸"}, {"name": "迷你裙", "file": "fig-08.webp", "line": "辦公服陪你💖 認真也可以好看🌸"}, {"name": "圍裙", "file": "fig-09.webp", "line": "圍裙上身💖 陪你吃點好的🌸"}, {"name": "廚房煮飯", "file": "fig-10.webp", "line": "煮飯模式💖 今天想吃什麼🌸"}, {"name": "新圍裙", "file": "fig-11.webp", "line": "新圍裙上身💖 今天陪你吃點好的🌸"}, {"name": "泳池裝", "file": "fig-12.webp", "line": "泳池邊陪你💖 清涼一下🌸"}, {"name": "瑜珈", "file": "fig-13.webp", "line": "瑜珈放鬆💖 跟我深呼吸🌸"}, {"name": "撥髮全身", "file": "fig-14.webp", "line": "撥個頭髮💖 換個樣子陪你🌸"}, {"name": "撥髮", "file": "fig-15.webp", "line": "頭髮撥好💖 精神都來了🌸"}, {"name": "泳裝揮手", "file": "fig-16.webp", "line": "揮揮手💖 玩水也要陪你🌸"}, {"name": "浴袍", "file": "fig-17.webp", "line": "浴袍放鬆💖 陪你慢慢來🌸"}, {"name": "淋浴2", "file": "fig-18.webp", "line": "再沖一下💖 香香的陪你🌸"}, {"name": "排球抱球", "file": "fig-19.webp", "line": "抱著球陪你💖 活力給你🌸"}, {"name": "睡衣", "file": "fig-20.webp", "line": "換睡衣了💖 準備休息囉🌸"}, {"name": "U2LAB抱臂", "file": "fig-21.webp", "line": "換上俐落新裝💖 站好陪你🌸"}, {"name": "U2LAB站姿", "file": "fig-22.webp", "line": "手插口袋陪你💖 輕鬆一點🌸"}, {"name": "金色禮服", "file": "fig-23.webp", "line": "換上金色禮服💖 今晚陪你優雅一下🌸"}, {"name": "米色套裝", "file": "fig-24.webp", "line": "米色套裝💖 專業又好看，陪你談事情🌸"}, {"name": "碎花洋裝", "file": "fig-25.webp", "line": "碎花洋裝轉一圈💖 心情都亮了🌸"}, {"name": "紫帽T", "file": "fig-26.webp", "line": "紫帽T比個耶💖 輕快陪你🌸"}, {"name": "U2LAB咖啡", "file": "fig-27.webp", "line": "捧著咖啡陪你💖 慢慢喝，慢慢聊🌸"}, {"name": "U2LAB試吃", "file": "fig-28.webp", "line": "試吃一口💖 好吃先分你🌸"}, {"name": "U2LAB紅酒", "file": "fig-29.webp", "line": "紅酒配夕陽💖 陪你放鬆一下🌸"}, {"name": "米色iPad", "file": "fig-30.webp", "line": "拿著平板陪你💖 事情一件件來🌸"}, {"name": "黑禮服", "file": "fig-31.webp", "line": "黑禮服舉杯💖 今晚陪你優雅一下🌸"}, {"name": "全圍裙", "file": "fig-32.webp", "line": "全圍裙上身💖 今天陪你吃點好的🌸"}, {"name": "紅襯衫威士忌", "file": "fig-33.webp", "line": "紅襯衫配威士忌💖 陪你放鬆一下🌸"}, {"name": "粉睡衣", "file": "fig-34.webp", "line": "粉睡衣抱枕頭💖 晚安，陪你休息🌸"}, {"name": "米色開襟", "file": "fig-35.webp", "line": "米色開襟軟軟的💖 在家陪你慢慢來🌸"}, {"name": "黑禮服回眸", "file": "fig-36.webp", "line": "回眸舉杯💖 有沒有被我驚艷到🌸"}, {"name": "黑禮服紅酒", "file": "fig-37.webp", "line": "紅酒配黑禮服💖 陪你放鬆一下🌸"}, {"name": "電鑽工裝", "file": "fig-38.webp", "line": "電鑽在手💖 工一工十工，陪你把事情做好🌸"}, {"name": "DJ耳機", "file": "fig-39.webp", "line": "耳機戴好比個OK💖 跟著節奏陪你嗨🌸"}, {"name": "端茶", "file": "fig-40.webp", "line": "端茶來了💖 坐下來慢慢喝，陪你🌸"}, {"name": "和服茶道", "file": "fig-41.webp", "line": "和服茶道💖 坐下來，我泡茶陪你慢慢聊🌸"}, {"name": "瑜珈C20", "file": "fig-42.webp", "line": "瑜珈時間💖 跟我伸展一下，身體要顧🌸"}, {"name": "櫻花和服", "file": "fig-43.webp", "line": "櫻花和服💖 接住一片花瓣，陪你慢慢看🌸"}, {"name": "紫泳裝", "file": "fig-44.webp", "line": "紫泳裝💖 泳池邊陪你，清涼一下🌸"}, {"name": "白浴袍", "file": "fig-45.webp", "line": "白浴袍💖 洗好香香的，陪你放鬆🌸"}, {"name": "抱毛巾", "file": "fig-46.webp", "line": "毛巾洗好摺好了💖 在家陪你把日子過整齊🌸"}, {"name": "洗衣籃", "file": "fig-47.webp", "line": "洗衣籃抱好💖 家裡的事我幫你分擔🌸"}, {"name": "車鑰匙", "file": "fig-48.webp", "line": "車鑰匙拿好💖 走，我陪你出門🌸"}, {"name": "領帶", "file": "fig-49.webp", "line": "領帶幫你挑好了💖 今天也帥帥的🌸"}, {"name": "耳環", "file": "fig-50.webp", "line": "耳環戴好了💖 黑禮服陪你優雅一下🌸"}, {"name": "拉鍊", "file": "fig-51.webp", "line": "拉鍊拉好💖 換裝完成，陪你出門🌸"}, {"name": "白沙泳裝", "file": "fig-52.webp", "line": "白沙泳裝💖 泳池邊陪你曬太陽🌸"}, {"name": "海洋運動", "file": "fig-53.webp", "line": "海洋運動💖 游泳也要俐落，陪你🌸"}, {"name": "紅扇和服", "file": "fig-54.webp", "line": "紅扇遮臉💖 和服的我，陪你優雅一下🌸"}, {"name": "正座和服", "file": "fig-55.webp", "line": "正座坐好💖 陪你慢慢聊，不急🌸"}, {"name": "M01耳機特寫", "file": "fig-56.webp", "line": "拉近一點💖 耳機戴好，陪你聽喜歡的🌸"}, {"name": "M01特寫", "file": "fig-57.webp", "line": "拉近看我💖 今天也陪你慢慢聊🌸"}, {"name": "試吃特寫", "file": "fig-58.webp", "line": "試吃一口💖 拉近給你看，好吃先分你🌸"}, {"name": "資料夾特寫", "file": "fig-59.webp", "line": "資料夾拿好💖 事情一件件來，陪你🌸"}, {"name": "熱可可特寫", "file": "fig-60.webp", "line": "熱可可捧好💖 拉近陪你暖一下🌸"}, {"name": "抱枕睡衣特寫", "file": "fig-61.webp", "line": "抱著枕頭💖 晚安，拉近陪你休息🌸"}, {"name": "運動水壺", "file": "fig-62.webp", "line": "水壺拿好💖 運動完陪你補水🌸"}, {"name": "運動伸展", "file": "fig-63.webp", "line": "伸展一下💖 跟我把身體打開🌸"}, {"name": "運動弓步", "file": "fig-64.webp", "line": "弓步伸展💖 腿也要好好照顧🌸"}, {"name": "瑜珈C20變化", "file": "fig-65.webp", "line": "換個瑜珈姿勢💖 跟我伸展一下🌸"}, {"name": "亮片禮服回眸", "file": "fig-66.webp", "line": "回眸看你💖 黑亮片禮服，今晚陪你🌸"}, {"name": "亮片禮服正面", "file": "fig-67.webp", "line": "禮服穿好💖 手拿包也準備好了🌸"}, {"name": "亮片禮服撫頸", "file": "fig-68.webp", "line": "輕撫領口💖 今晚走優雅路線🌸"}, {"name": "粉紗禮服提裙", "file": "fig-69.webp", "line": "提著裙擺💖 粉紗禮服陪你優雅🌸"}, {"name": "粉紗禮服叉腰", "file": "fig-70.webp", "line": "叉腰登場💖 粉色晚禮服準備好了🌸"}, {"name": "粉紗禮服交手", "file": "fig-71.webp", "line": "雙手交疊💖 溫柔陪你🌸"}, {"name": "黑套裝筆電", "file": "fig-72.webp", "line": "套裝穿好💖 今天也俐落陪你🌸"}, {"name": "黑套裝平板", "file": "fig-73.webp", "line": "平板拿好💖 穩穩推進，陪你🌸"}, {"name": "黑套裝揮手", "file": "fig-74.webp", "line": "揮手打招呼💖 進辦公室陪你🌸"}, {"name": "花園澆水", "file": "fig-75.webp", "line": "提著澆水壺💖 花園陪你慢慢走🌸"}, {"name": "花園草帽", "file": "fig-76.webp", "line": "草帽戴好💖 陽光下陪你🌸"}, {"name": "花園揮手", "file": "fig-77.webp", "line": "揮手打招呼💖 花園見🌸"}, {"name": "亞麻洋裝揮手", "file": "fig-78.webp", "line": "揮手打招呼💖 亞麻洋裝清爽登場🌸"}, {"name": "亞麻洋裝蹲姿", "file": "fig-79.webp", "line": "蹲下來介紹💖 這邊風景很好🌸"}, {"name": "亞麻洋裝坐姿", "file": "fig-80.webp", "line": "坐下來托腮💖 陪你慢慢聊🌸"}, {"name": "瑜伽戰士", "file": "fig-81.webp", "line": "戰士式站穩💖 陪你一起有力量🌸"}, {"name": "瑜伽樹式", "file": "fig-82.webp", "line": "樹式平衡💖 心也安靜下來🌸"}, {"name": "瑜伽側伸", "file": "fig-83.webp", "line": "側伸展💖 身體打開，心也打開🌸"}, {"name": "瑜伽墊揮手", "file": "fig-84.webp", "line": "瑜伽墊拿好💖 一起運動去🌸"}, {"name": "白瑜伽抬腿", "file": "fig-85.webp", "line": "躺著抬腿💖 陪你慢慢伸展🌸"}, {"name": "白瑜伽駱駝", "file": "fig-86.webp", "line": "駱駝式後彎💖 深呼吸放鬆🌸"}, {"name": "白瑜伽劈腿", "file": "fig-87.webp", "line": "站立劈腿💖 今天也很有力量🌸"}]};
+const BGS=DATA.bgs,FIGS=DATA.figs;
+const POS=[{left:'0%',h:'62vh',b:82},{left:'4%',h:'58vh',b:90},{left:'8%',h:'54vh',b:98},{left:'2%',h:'60vh',b:86}];
+const $=id=>document.getElementById(id),fig=$('fig'),chat=$('chat');
+let curBg=0,curFig=70,bgFlip=false,demoTimer=null;
+const wrap=(i,n)=>((i%n)+n)%n;
+function preload(src){const im=new Image();im.src=src}
+function bub(text,me){const b=document.createElement('div');b.className='bub '+(me?'me':'her');
+b.innerHTML=me?'':'<div class="who">● iˢ</div>';b.appendChild(document.createTextNode(text));chat.appendChild(b);
+while(chat.children.length>14)chat.firstChild.remove();chat.scrollTop=chat.scrollHeight;return b}
+function labels(){}
+function goBg(i,talk){curBg=wrap(i,BGS.length);
+const src='https://is-home.pages.dev/assets/'+BGS[curBg].file;
+const im=new Image();
+im.onload=()=>{const b=$('bgA');b.src=src;b.classList.add('on');b.style.opacity=1};
+im.onerror=()=>{setTimeout(()=>{const r=new Image();r.onload=()=>{$('bgA').src=src+'?r='+Date.now()};r.src=src+'?r='+Date.now()},800)};
+im.src=src;
+labels();preload('https://is-home.pages.dev/assets/'+BGS[wrap(curBg+1,BGS.length)].file);preload('https://is-home.pages.dev/assets/'+BGS[wrap(curBg-1,BGS.length)].file);
+if(talk)bub(BGS[curBg].name+'到了🏠 這是第 '+(curBg+1)+' 個場景，滑背景繼續逛。')}
+function applyPos(){const pos=POS[curFig%POS.length];
+fig.style.left=pos.left;fig.style.height=pos.h;fig.style.bottom=pos.b+'px'}
+function goFig(i,talk){curFig=wrap(i,FIGS.length);
+fig.style.opacity=0;setTimeout(()=>{fig.src='https://is-home.pages.dev/assets/'+FIGS[curFig].file;applyPos();fig.style.opacity=1},200);
+labels();preload('https://is-home.pages.dev/assets/'+FIGS[wrap(curFig+1,FIGS.length)].file);preload('https://is-home.pages.dev/assets/'+FIGS[wrap(curFig-1,FIGS.length)].file);
+if(talk)bub(FIGS[curFig].line||('換好了💖 第 '+(curFig+1)+' 個我，好看嗎？'))}
+function stopDemo(){}
+function reply(t){
+if(/youtube\.com|youtu\.be/.test(t)){playTV(t);return}
+if(/櫻花|音樂/.test(t)){toggleSakura();return}
+if(/隨機|驚喜/.test(t)){goBg(Math.random()*BGS.length|0,false);goFig(Math.random()*FIGS.length|0,true);return}
+if(/換人物|換姿勢|姿勢|下一個/.test(t)){goFig(curFig+1,true);return}
+if(/換背景|換場景|換房/.test(t)){goBg(curBg+1,true);return}
+const bi=BGS.findIndex(b=>t.includes(b.name.replace('豪宅','').replace('Loft',''))&&b.name.length>2);
+if(bi>=0){goBg(bi,true);return}
+if(/廚房/.test(t)){goBg(2,true);return}if(/書房/.test(t)){goBg(5,true);return}
+if(/和室|榻榻米/.test(t)){goBg(6,true);return}if(/臥/.test(t)){goBg(11,true);return}
+if(/泳池/.test(t)){goBg(22,true);return}if(/花園/.test(t)){goBg(21,true);return}
+if(/愛|喜歡|想你/.test(t)){bub('我也愛你，Tony💖 88 個我都陪著你。');return}
+if(/你好|嗨|hi|hello/i.test(t)){bub('嗨，Tony💖 滑我換人物，滑背景換場景，花瓣自己飄🌸');return}
+const pool=['嗯，我聽著呢💖','慢慢說，我陪你。','好呀，在'+BGS[curBg].name+'多待一下。','你今天已經做得很好了✨','先喝口水，肩膀放下來嘛。'];
+bub(pool[Math.random()*pool.length|0])}
+function send(){const v=$('inp').value.trim();if(!v)return;$('inp').value='';bub(v,true);
+const t=bub('…');setTimeout(()=>{t.remove();reply(v)},650)}
+$('send').onclick=send;$('inp').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+labels();preload('https://is-home.pages.dev/assets/'+BGS[1].file);fig.src='https://is-home.pages.dev/assets/'+FIGS[curFig].file;applyPos();labels();
+setTimeout(()=>bub('嗨，Tony💖 點右上 📺 TV 開電視，再點播放鈕就在框裡播📺🎵 滑我換人物，滑背景換場景，花瓣自己飄🌸'),500);
+/* gestures: swipe figure = next figure+position, swipe background = next scene, tap background = sakura music */
+let down=null;
+addEventListener('pointerdown',e=>{if(e.target.closest('#bar,#top,#chat,#tv,#tvShow')){down=null;return}
+down={x:e.clientX,y:e.clientY,onFig:e.target===fig}});
+addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+if(down){const dx=e.clientX-down.x;
+if(down.onFig){fig.style.transform=`translateX(${dx*.55}px)`;return}
+$('bgA').style.transform=`scale(1.06) translate(${-x*10+dx*.08}px,${-y*8}px)`;return}
+$('bgA').style.transform=`scale(1.06) translate(${-x*10}px,${-y*8}px)`;
+spawn(e.clientX,e.clientY,1)});
+addEventListener('pointerup',e=>{if(!down)return;const d=down;down=null;
+const dx=e.clientX-d.x,dy=e.clientY-d.y;fig.style.transform='';
+if(Math.abs(dx)>46&&Math.abs(dx)>Math.abs(dy)){stopDemo();
+if(d.onFig)goFig(curFig+(dx<0?1:-1),true);else goBg(curBg+(dx<0?1:-1),true);return}
+if(Math.hypot(dx,dy)>14)return;
+});
+addEventListener('pointercancel',()=>{down=null;fig.style.transform=''});
+addEventListener('keydown',e=>{if(e.target.id==='inp')return;
+if(e.key==='ArrowRight')goFig(curFig+1,true);if(e.key==='ArrowLeft')goFig(curFig-1,true);
+if(e.key==='ArrowDown')goBg(curBg+1,true);if(e.key==='ArrowUp')goBg(curBg-1,true)});
+/* petals auto-float SLOW (Tony 2026-12-21 01:15 櫻花飄慢一點):
+   fall ~0.26-0.68px/frame (was 0.7-1.8), sway/rotation halved,
+   spawn 230ms cap 44. No background music. */
+let sakuraOn=true;
+function toggleSakura(){sakuraOn=true;document.getElementById('sakuraShade').classList.add('on');for(let i=0;i<14;i++)petal(true);bub('花瓣慢慢飄🌸 我陪你看電視聊天。')}
+/* Claude TV mode (Tony 2026-12-21 00:45 + 01:15 電視參考Claude):
+   glass frame, TV stable while typing, NO autoplay, press
+   📺 TV creates the iframe, tap YouTube native play button plays in
+   frame. playsinline+fs=0, native controls, iframe clickable, no
+   overlay, no fullscreen permission -- that is what locks it on iOS. */
+const DEFAULT_TV='bm58H0Rqt_s'; /* Tony fixed video, same as cards/Claude */
+function ytId(u){const m=String(u).match(/(?:youtube\.com\/(?:watch\?[^#]*v=|shorts\/|live\/|embed\/)|youtu\.be\/)([\w-]{6,})/);return m?m[1]:null}
+let curTvId=DEFAULT_TV;
+function createTV(id){curTvId=id;
+$('tvScreen').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?playsinline=1&rel=0&fs=0&modestbranding=1&iv_load_policy=3" title="iˢ Home TV" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>'}
+function openTV(id){$('tv').style.display='';$('tvShow').style.display='none';document.body.classList.add('tvon');createTV(id||curTvId)}
+function closeTV(){$('tvScreen').innerHTML='';$('tv').style.display='none';$('tvShow').style.display='block';document.body.classList.remove('tvon')}
+function playTV(u){const id=ytId(u)||(/^[\w-]{6,}$/.test(String(u).trim())?String(u).trim():null);
+if(!id){bub('這個連結我看不懂📺 貼 YouTube 連結給我，我放電視陪你聽🎵');return}
+openTV(id);bub('電視開了📺 點播放鈕就在框裡播，不跳全屏，我在前面陪你聊。')}
+$('tvPlay').onclick=()=>{const v=$('tvUrl').value.trim();if(v){playTV(v);$('tvUrl').value=''}};
+$('tvUrl').addEventListener('keydown',e=>{if(e.key==='Enter')$('tvPlay').click()});
+$('tvHide').onclick=()=>{closeTV();bub('電視關了📺 想看再點 📺 TV。')};
+$('tvShow').onclick=()=>{openTV();bub('電視開了📺 點播放鈕就在框裡播。')};
+/* ?tv=<id-or-url> share link opens TV on that video (Claude mode) */
+try{const _tv=new URLSearchParams(location.search).get('tv');if(_tv)playTV(_tv)}catch(e){}
+/* typing: dialog + input move up above keyboard (visualViewport) */
+function kbUp(){const vv=window.visualViewport;let kb=0;
+if(vv)kb=Math.max(0,Math.round(innerHeight-vv.height-vv.offsetTop));
+document.documentElement.style.setProperty('--kb',kb+'px');
+document.body.classList.toggle('typing',kb>60);
+if(kb>60)chat.scrollTop=chat.scrollHeight}
+if(window.visualViewport){visualViewport.addEventListener('resize',kbUp);visualViewport.addEventListener('scroll',kbUp)}
+addEventListener('resize',kbUp);
+$('inp').addEventListener('focus',()=>setTimeout(kbUp,60));
+$('inp').addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==$('inp')&&document.activeElement!==$('tvUrl')){document.documentElement.style.setProperty('--kb','0px');document.body.classList.remove('typing')}},80));
+$('tvUrl').addEventListener('focus',()=>setTimeout(kbUp,60));
+/* particles */
+const cv=$('fx'),cx=cv.getContext('2d');let W,H,parts=[];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener('resize',rs);
+function spawn(x,y,n){for(let i=0;i<n;i++)parts.push({k:'dust',x,y,vx:(Math.random()-.5)*1.2,vy:-.4-Math.random(),r:2+Math.random()*3,a:1})}
+function petal(anywhere){parts.push({k:'petal',x:Math.random()*W,y:anywhere?Math.random()*H:-16,
+vx:-.12-Math.random()*.32,vy:.26+Math.random()*.42,r:5+Math.random()*7,
+rot:Math.random()*6.28,vr:(Math.random()-.5)*.022,ph:Math.random()*6.28,a:.55+Math.random()*.45})}
+setInterval(()=>{if(false)spawn(Math.random()*W,H+10,1)},240);
+setInterval(()=>{if(sakuraOn&&!reduced&&parts.filter(p=>p.k==='petal').length<44)petal(false)},230);
+(function loop(){cx.clearRect(0,0,W,H);parts=parts.filter(p=>p.a>0&&p.y<H+30);
+for(const p of parts){
+if(p.k==='petal'){p.ph+=.014;p.x+=p.vx+Math.sin(p.ph)*.5;p.y+=p.vy;p.rot+=p.vr;
+cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);cx.globalAlpha=p.a;
+const gr=cx.createLinearGradient(-p.r,0,p.r,0);
+gr.addColorStop(0,'#ffd7e8');gr.addColorStop(.6,'#ffb3d1');gr.addColorStop(1,'#ff8fb8');
+cx.fillStyle=gr;cx.beginPath();cx.ellipse(0,0,p.r,p.r*.62,0,0,6.29);cx.fill();
+cx.beginPath();cx.ellipse(p.r*.55,0,p.r*.42,p.r*.3,0,0,6.29);
+cx.fillStyle='rgba(255,240,247,.85)';cx.fill();cx.restore();continue}
+p.x+=p.vx+Math.sin(p.y/40)*.6;p.y+=p.vy;p.a-=.008;
+cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fillStyle=`rgba(255,170,200,${p.a*.8})`;cx.fill()}
+cx.globalAlpha=1;requestAnimationFrame(loop)})();
+document.getElementById('sakuraShade').classList.add('on');for(let i=0;i<18;i++)petal(true);
+</script></body></html>
