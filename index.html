@@ -247,8 +247,8 @@ down={x:e.clientX,y:e.clientY,onFig:e.target===fig}});
 addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
 if(down){const dx=e.clientX-down.x;
 if(down.onFig){fig.style.transform=`translateX(${dx*.55}px)`;return}
-$('bgA').style.transform=`scale(1.06) translate(${-x*10+dx*.08}px,${-y*8}px)`;return}
-if(!document.body.classList.contains('tvwall'))$('bgA').style.transform=`scale(1.06) translate(${-x*10}px,${-y*8}px)`;
+if(!document.body.classList.contains('living-window'))$('bgA').style.transform=`scale(1.06) translate(${-x*10+dx*.08}px,${-y*8}px)`;return}
+if(!document.body.classList.contains('tvwall')&&!document.body.classList.contains('living-window'))$('bgA').style.transform=`scale(1.06) translate(${-x*10}px,${-y*8}px)`;
 spawn(e.clientX,e.clientY,1)});
 addEventListener('pointerup',e=>{if(!down)return;const d=down;down=null;
 const dx=e.clientX-d.x,dy=e.clientY-d.y;fig.style.transform='';
