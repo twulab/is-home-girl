@@ -232,7 +232,7 @@ function honeyPlay(text){const src=HONEY_VOICE[text];if(!src)return;honeyLast=te
 try{if(!honeyAudio)honeyAudio=new Audio();honeyAudio.pause();honeyAudio.src=src;honeyAudio.play().catch(()=>{})}catch(e){}}
 function honeySay(text){bub(text);honeyPlay(text)}
 addEventListener('pointerdown',()=>{try{if(!honeyAudio)honeyAudio=new Audio();if(honeyAudio.paused&&!honeyAudio.src){honeyAudio.muted=true;honeyAudio.src=HONEY_VOICE['Anything for you, honey💖 Always.'];honeyAudio.play().then(()=>{honeyAudio.pause();honeyAudio.muted=false;honeyAudio.removeAttribute('src')}).catch(()=>{honeyAudio.muted=false})}}catch(e){}},{once:true});
-fig.addEventListener('click',()=>{if(curBg===AQUA_IDX&&honeyLast)honeyPlay(honeyLast)});
+fig.addEventListener('click',()=>{if(Date.now()-(window.__figResetAt||0)<400)return;if(curBg===AQUA_IDX&&honeyLast)honeyPlay(honeyLast)});
 let honeyQueue=[];
 function honeyLine(){
 if(!honeyQueue.length){honeyQueue=[
@@ -277,31 +277,63 @@ if(/廚房/.test(t)){goBg(2,true);return}if(/書房/.test(t)){goBg(5,true);retur
 if(/和室|榻榻米/.test(t)){goBg(6,true);return}if(/臥/.test(t)){goBg(11,true);return}
 if(/泳池/.test(t)){goBg(22,true);return}if(/花園/.test(t)){goBg(21,true);return}
 if(/愛|喜歡|想你/.test(t)){bub('我也愛你，Tony💖 88 個我都陪著你。');return}
-if(/你好|嗨|hi|hello/i.test(t)){bub('嗨，Tony💖 滑我換人物，滑背景換場景，花瓣自己飄🌸');return}
+if(/你好|嗨|hi|hello/i.test(t)){bub('嗨，Tony💖 拖我移動、雙指縮放、快滑換人物，滑背景換場景🌸');return}
 const pool=['嗯，我聽著呢💖','慢慢說，我陪你。','好呀，在'+BGS[curBg].name+'多待一下。','你今天已經做得很好了✨','先喝口水，肩膀放下來嘛。'];
 bub(pool[Math.random()*pool.length|0])}
 function send(){const v=$('inp').value.trim();if(!v)return;$('inp').value='';bub(v,true);
 const t=bub('…');setTimeout(()=>{t.remove();reply(v)},650)}
 $('send').onclick=send;$('inp').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
 labels();preload('https://is-home.pages.dev/assets/'+BGS[1].file);fig.src='https://is-home.pages.dev/assets/'+FIGS[curFig].file;applyPos();labels();
-setTimeout(()=>bub('嗨，Tony💖 點右上 📺 TV 開電視，再點播放鈕就在框裡播📺🎵 滑我換人物，滑背景換場景，花瓣自己飄🌸'),500);
-/* gestures: swipe figure = next figure+position, swipe background = next scene, tap background = sakura music */
-let down=null;
+setTimeout(()=>bub('嗨，Tony💖 點右上 📺 TV 開電視，再點播放鈕就在框裡播📺🎵 拖我移動、雙指縮放、快滑換人物，滑背景換場景🌸'),500);
+/* gestures: swipe background = next scene; figure: slow drag = move & stay,
+   quick horizontal flick = next figure, pinch / wheel = zoom, double-tap = reset.
+   Move/zoom persists (Tony 2026-12-21 figure move zoom). */
+let FIGVIEW={x:0,y:0,s:1};
+try{const v=JSON.parse(localStorage.getItem('isHome.figview')||'null');if(v&&isFinite(v.x)&&isFinite(v.y)&&isFinite(v.s))FIGVIEW=v}catch(e){}
+function clampFigView(){FIGVIEW.s=Math.min(2.4,Math.max(.5,FIGVIEW.s));
+FIGVIEW.x=Math.min(innerWidth*.72,Math.max(-innerWidth*.42,FIGVIEW.x));
+FIGVIEW.y=Math.min(innerHeight*.22,Math.max(-innerHeight*.55,FIGVIEW.y))}
+function applyFigView(){clampFigView();fig.style.transformOrigin='50% 100%';
+fig.style.transform=`translate(${FIGVIEW.x}px,${FIGVIEW.y}px) scale(${FIGVIEW.s})`}
+function saveFigView(){try{localStorage.setItem('isHome.figview',JSON.stringify(FIGVIEW))}catch(e){}}
+applyFigView();
+let down=null,pinch=null,lastFigTap=0,figResetAt=0;
+const figPointers=new Map();
 addEventListener('pointerdown',e=>{if(e.target.closest('#bar,#top,#chat,#tv,#tvShow,#aqua,#chatToggle')){down=null;return}
-down={x:e.clientX,y:e.clientY,onFig:e.target===fig}});
+if(e.target===fig){figPointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+if(figPointers.size===2){const pts=[...figPointers.values()];
+pinch={d:Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y),mx:(pts[0].x+pts[1].x)/2,my:(pts[0].y+pts[1].y)/2,x:FIGVIEW.x,y:FIGVIEW.y,s:FIGVIEW.s};down=null;return}}
+down={x:e.clientX,y:e.clientY,t:Date.now(),onFig:e.target===fig,vx:FIGVIEW.x,vy:FIGVIEW.y}});
 addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
-if(down){const dx=e.clientX-down.x;
-if(down.onFig){fig.style.transform=`translateX(${dx*.55}px)`;return}
+if(figPointers.has(e.pointerId))figPointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+if(pinch&&figPointers.size>=2){const pts=[...figPointers.values()];
+const d=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+FIGVIEW.s=pinch.s*(d/Math.max(1,pinch.d));
+FIGVIEW.x=pinch.x+((pts[0].x+pts[1].x)/2-pinch.mx);
+FIGVIEW.y=pinch.y+((pts[0].y+pts[1].y)/2-pinch.my);
+applyFigView();return}
+if(down){const dx=e.clientX-down.x,dy=e.clientY-down.y;
+if(down.onFig){FIGVIEW.x=down.vx+dx;FIGVIEW.y=down.vy+dy;applyFigView();return}
 if(!document.body.classList.contains('living-window'))$('bgA').style.transform=`scale(1.06) translate(${-x*10+dx*.08}px,${-y*8}px)`;return}
 if(!document.body.classList.contains('tvwall')&&!document.body.classList.contains('living-window'))$('bgA').style.transform=`scale(1.06) translate(${-x*10}px,${-y*8}px)`;
 spawn(e.clientX,e.clientY,1)});
-addEventListener('pointerup',e=>{if(!down)return;const d=down;down=null;
-const dx=e.clientX-d.x,dy=e.clientY-d.y;fig.style.transform='';
-if(Math.abs(dx)>46&&Math.abs(dx)>Math.abs(dy)){stopDemo();
-if(d.onFig)goFig(curFig+(dx<0?1:-1),true);else goBg(curBg+(dx<0?1:-1),true);return}
-if(Math.hypot(dx,dy)>14)return;
-});
-addEventListener('pointercancel',()=>{down=null;fig.style.transform=''});
+addEventListener('pointerup',e=>{figPointers.delete(e.pointerId);
+if(pinch){if(figPointers.size<2){pinch=null;saveFigView()}down=null;return}
+if(!down)return;const d=down;down=null;
+const dx=e.clientX-d.x,dy=e.clientY-d.y,dt=Date.now()-d.t;
+if(d.onFig){
+if(Math.abs(dx)>56&&Math.abs(dx)>Math.abs(dy)*1.6&&dt<320){FIGVIEW.x=d.vx;FIGVIEW.y=d.vy;applyFigView();stopDemo();goFig(curFig+(dx<0?1:-1),true);return}
+if(Math.hypot(dx,dy)>14){FIGVIEW.x=d.vx+dx;FIGVIEW.y=d.vy+dy;applyFigView();saveFigView();return}
+FIGVIEW.x=d.vx;FIGVIEW.y=d.vy;applyFigView();
+const now=Date.now();
+if(now-lastFigTap<350){FIGVIEW={x:0,y:0,s:1};applyFigView();saveFigView();window.__figResetAt=now;lastFigTap=0;bub('回來原位了💖 拖我移動，雙指捏我縮放。')}
+else lastFigTap=now;
+return}
+if(Math.abs(dx)>46&&Math.abs(dx)>Math.abs(dy)){stopDemo();goBg(curBg+(dx<0?1:-1),true);return}});
+addEventListener('pointercancel',e=>{figPointers.delete(e.pointerId);
+if(pinch&&figPointers.size<2){pinch=null;saveFigView()}
+if(down&&down.onFig){FIGVIEW.x=down.vx;FIGVIEW.y=down.vy;applyFigView()}down=null});
+fig.addEventListener('wheel',e=>{e.preventDefault();FIGVIEW.s*=Math.exp(-e.deltaY*.0012);applyFigView();saveFigView()},{passive:false});
 addEventListener('keydown',e=>{if(e.target.id==='inp')return;
 if(e.key==='ArrowRight')goFig(curFig+1,true);if(e.key==='ArrowLeft')goFig(curFig-1,true);
 if(e.key==='ArrowDown')goBg(curBg+1,true);if(e.key==='ArrowUp')goBg(curBg-1,true)});
