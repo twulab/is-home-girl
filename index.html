@@ -46,32 +46,45 @@ body.typing #tvBar{display:none}
 body.typing #chat{bottom:calc(84px + var(--kb));width:min(54vw,300px);max-height:24vh}
 body.typing #bar{z-index:60}
 body.tvon #fig{height:50vh;max-width:52vw}
-#tv{position:fixed;z-index:20;left:14vw;right:auto;top:calc(max(14px,env(safe-area-inset-top)) + 104px);width:min(72vw,520px);transition:transform .3s;pointer-events:auto}
-#tvFrame{position:relative;background:rgba(16,14,28,.58);border:1px solid rgba(255,255,255,.48);border-radius:20px;padding:8px;backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25);box-shadow:0 22px 50px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.55),inset 0 0 0 1px rgba(255,255,255,.12),0 0 34px rgba(127,231,220,.18)}
-#tvScreen{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#3a2050,#120a1c 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:12px}
-#tvScreen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:auto}
+body.tvon #top{opacity:0;pointer-events:none}
+body.tvon #bar{top:calc(env(safe-area-inset-top) + 10px);bottom:auto;height:46px;z-index:60}
+body.tvon #inp{padding-top:0;padding-bottom:0}
+body.tvon:not(.typing) #chat{bottom:calc(env(safe-area-inset-bottom) + 10px)}
+body.tvon.typing #chat{bottom:calc(var(--kb) + 8px);max-height:20vh}
+#tv{position:fixed;left:10px;right:10px;max-width:460px;margin-inline:auto;top:calc(env(safe-area-inset-top) + 10px + 46px + var(--tvgap,10px));z-index:26;pointer-events:auto}
+#tvFrame{position:relative;padding:7px 7px 28px;border-radius:14px;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 50%,rgba(255,255,255,.11));backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 0 0 1px rgba(230,234,240,.42),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(255,255,255,.08),0 18px 40px rgba(0,0,0,.45)}
+#tvScreen{position:relative;aspect-ratio:16/9;background:rgba(5,5,8,.55);border-radius:4px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+#tvScreen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+#tvScreen::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.08),transparent 38%)}
+#tvLogo{position:absolute;left:50%;bottom:7px;transform:translateX(-50%);font-size:10px;letter-spacing:.1em;color:#e8ecf0;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+#tvbar{position:absolute;right:8px;bottom:4px;display:flex;gap:5px;z-index:6}
+#tvbar button{height:22px;min-width:30px;padding:0 8px;font-size:12px;line-height:1;background:rgba(255,255,255,.06);color:#d4d8dc;border:1px solid rgba(255,255,255,.22);border-radius:999px;cursor:pointer}
+#tvbar #tvLink[aria-expanded="true"]{background:rgba(129,216,208,.92);color:#0a0a0a}
+#tvBar[hidden]{display:none}
 /* Landscape mode (Tony 2026-12-21 01:16 橫屏 too, Claude ref):
    figure left / TV centre / chat right, input bar bottom, no overlap */
-@media (orientation:landscape){
+@media (orientation:landscape) and (max-height:560px){
 #logo{font-size:19px}
 #tvShow{top:max(10px,env(safe-area-inset-top));right:12px}
-#fig{left:1%!important;height:80vh;max-width:27vw;bottom:66px}
-body.tvon #fig{height:76vh;max-width:27vw}
-#tv{left:29vw;width:min(42vw,560px);top:max(10px,env(safe-area-inset-top))}
-#tvBar{width:100%}
+#fig{left:0!important;height:calc(100dvh - 46px);max-width:44vw;bottom:0}
+body.tvon #fig{height:calc(100dvh - 46px);max-width:44vw}
+body.tvon #tv{top:calc(env(safe-area-inset-top) + 10px);left:auto;right:10px;width:min(52%,calc((100dvh - 55px)*16/9 + 14px));max-width:none;margin-inline:0}
+body.tvon #bar{left:10px;right:auto;width:calc(46% - 20px);top:calc(env(safe-area-inset-top) + 10px)}
+body.tvon:not(.typing) #chat{display:none}
+body.tvon.typing #tv{width:max(180px,min(52%,calc((40dvh - 30px)*16/9 + 14px)))}
+body.tvon.typing #tvFrame{padding-bottom:10px}
+body.tvon.typing #tvLogo{display:none}
+body.tvon.typing #chat{display:flex;left:10px;right:auto;width:calc(46% - 20px);top:calc(env(safe-area-inset-top) + 64px);bottom:auto;max-height:max(0px,calc(40dvh - 70px))}
 #chat{right:12px;bottom:72px;width:min(27vw,290px);max-height:54vh}
 #bar{left:12px;right:12px;bottom:max(10px,env(safe-area-inset-bottom))}
 body.typing #fig{height:42vh!important;max-width:24vw!important}
-body.typing #tv{left:29vw;width:min(34vw,440px);top:max(6px,env(safe-area-inset-top))}
-body.typing #chat{bottom:calc(70px + var(--kb));width:min(27vw,280px);max-height:26vh}
 }
 
 #tvScreen .t{font-size:17px;font-weight:800}#tvScreen .d{font-size:12.5px;color:rgba(255,255,255,.8);line-height:1.5}
-#tvBar{display:flex;gap:7px;margin-top:8px;margin-left:auto;width:min(64vw,430px)}
-#tvUrl{flex:1;min-width:0;background:rgba(20,12,24,.78);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:10px 14px;font-size:14px;color:#fff;outline:none;backdrop-filter:blur(8px)}
+#tvBar{display:flex;gap:6px;margin-top:8px}
+#tvUrl{flex:1;min-width:0;height:38px;background:rgba(20,12,24,.78);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:0 12px;font-size:16px;color:#fff;outline:none;backdrop-filter:blur(8px)}
 #tvUrl::placeholder{color:rgba(255,255,255,.7)}
-#tvPlay{background:#ff3b57;color:#fff;border:0;border-radius:999px;padding:0 18px;font-size:14px;font-weight:800;cursor:pointer}
-#tvHide{position:absolute;top:-14px;right:-4px;min-width:64px;height:34px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(20,12,24,.9);color:#fff;font-size:14px;font-weight:800;cursor:pointer;z-index:6;padding:0 12px}
+#tvPlay{background:#ff3b57;color:#fff;border:0;border-radius:999px;height:38px;padding:0 12px;font-size:14px;font-weight:800;cursor:pointer}
 #tvShow{position:fixed;z-index:60;right:12px;top:calc(max(14px,env(safe-area-inset-top)) + 52px);display:block;background:rgba(20,12,24,.75);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:9px 15px;font-size:14px;font-weight:700;cursor:pointer;backdrop-filter:blur(8px)}
 #inp{flex:1;background:rgba(24,14,24,.72);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:15px 20px;font-size:16px;color:#fff;outline:none;backdrop-filter:blur(10px)}
 #inp::placeholder{color:rgba(255,255,255,.75)}
@@ -79,7 +92,7 @@ body.typing #chat{bottom:calc(70px + var(--kb));width:min(27vw,280px);max-height
 </style></head><body>
 <img class="bg on" id="bgA" src="https://is-home.pages.dev/assets/room-00-c.jpg" alt="">
 <div id="sakuraShade"></div>
-<div id="tv" style="display:none"><button id="tvHide" aria-label="關電視">📺 關</button><div id="tvFrame"><div id="tvScreen"></div></div><div id="tvBar"><input id="tvUrl" placeholder="貼新連結換歌…🎵"><button id="tvPlay">播放</button></div></div><button id="tvShow">📺 TV</button><img id="fig" alt="iˢ" draggable="false"><canvas id="fx"></canvas>
+<div id="tv" style="display:none" aria-hidden="true"><div id="tvFrame"><div id="tvScreen"></div><span id="tvLogo">iˢ</span><div id="tvbar"><button type="button" id="tvLink" aria-expanded="false" aria-label="換影片" title="換影片">🔗</button><button type="button" id="tvHide" aria-label="收起電視" title="收起電視">✕</button></div></div><form id="tvBar" autocomplete="off" hidden><input id="tvUrl" inputmode="url" placeholder="Paste YouTube link" aria-label="影片或音樂網址"><button type="submit" id="tvPlay" aria-label="播放">▶</button></form></div><button id="tvShow">📺 TV</button><img id="fig" alt="iˢ" draggable="false"><canvas id="fx"></canvas>
 <div id="top"><div id="logo">i<b>ˢ</b> Home</div></div>
 <div id="chat"></div>
 <div id="bar"><input id="inp" placeholder="跟 iˢ 說點什麼…"><button id="send">傳送</button></div>
@@ -164,18 +177,23 @@ const DEFAULT_TV='bm58H0Rqt_s'; /* Tony fixed video, same as cards/Claude */
 function ytId(u){const m=String(u).match(/(?:youtube\.com\/(?:watch\?[^#]*v=|shorts\/|live\/|embed\/)|youtu\.be\/)([\w-]{6,})/);return m?m[1]:null}
 let curTvId=DEFAULT_TV;
 function createTV(id){curTvId=id;
-$('tvScreen').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?playsinline=1&rel=0&fs=0&modestbranding=1&iv_load_policy=3" title="iˢ Home TV" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>'}
-function openTV(id){$('tv').style.display='';$('tvShow').style.display='none';document.body.classList.add('tvon');createTV(id||curTvId)}
-function closeTV(){$('tvScreen').innerHTML='';$('tv').style.display='none';$('tvShow').style.display='block';document.body.classList.remove('tvon')}
+const scr=$('tvScreen');scr.textContent='';
+const f=document.createElement('iframe');
+f.src='https://www.youtube-nocookie.com/embed/'+id+'?playsinline=1&rel=0&fs=0&modestbranding=1&iv_load_policy=3';
+f.title='YouTube 影片';f.allow='autoplay; encrypted-media; picture-in-picture';f.referrerPolicy='strict-origin-when-cross-origin';
+scr.append(f)}
+function openTV(id){document.body.style.setProperty('--tvgap',(innerHeight>760?14:8)+'px');$('tv').style.display='';$('tv').setAttribute('aria-hidden','false');$('tvShow').style.display='none';document.body.classList.add('tvon');createTV(id||curTvId)}
+function closeTV(){$('tv').style.display='none';$('tv').setAttribute('aria-hidden','true');$('tvShow').style.display='block';document.body.classList.remove('tvon');tvLinkForm(false);setTimeout(()=>{if(!document.body.classList.contains('tvon'))$('tvScreen').textContent=''},450)}
 function playTV(u){const id=ytId(u)||(/^[\w-]{6,}$/.test(String(u).trim())?String(u).trim():null);
 if(!id){bub('這個連結我看不懂📺 貼 YouTube 連結給我，我放電視陪你聽🎵');return}
 openTV(id);bub('電視開了📺 點播放鈕就在框裡播，不跳全屏，我在前面陪你聊。')}
-$('tvPlay').onclick=()=>{const v=$('tvUrl').value.trim();if(v){playTV(v);$('tvUrl').value=''}};
-$('tvUrl').addEventListener('keydown',e=>{if(e.key==='Enter')$('tvPlay').click()});
+function tvLinkForm(show){$('tvBar').hidden=!show;$('tvLink').setAttribute('aria-expanded',String(show));if(show)setTimeout(()=>$('tvUrl').focus(),50)}
+$('tvLink').onclick=()=>tvLinkForm($('tvBar').hidden);
+$('tvBar').addEventListener('submit',e=>{e.preventDefault();const v=$('tvUrl').value.trim();if(!v)return;playTV(v);$('tvUrl').value='';$('tvUrl').blur();tvLinkForm(false)});
 $('tvHide').onclick=()=>{closeTV();bub('電視關了📺 想看再點 📺 TV。')};
 $('tvShow').onclick=()=>{openTV();bub('電視開了📺 點播放鈕就在框裡播。')};
 /* ?tv=<id-or-url> share link opens TV on that video (Claude mode) */
-try{const _tv=new URLSearchParams(location.search).get('tv');if(_tv)playTV(_tv)}catch(e){}
+try{const _tv=new URLSearchParams(location.search).get('tv');if(_tv)setTimeout(()=>playTV(_tv),600)}catch(e){}
 /* typing: dialog + input move up above keyboard (visualViewport) */
 function kbUp(){const vv=window.visualViewport;let kb=0;
 if(vv)kb=Math.max(0,Math.round(innerHeight-vv.height-vv.offsetTop));
