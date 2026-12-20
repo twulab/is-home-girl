@@ -25,7 +25,7 @@ html,body{height:100%;background:#f7eef2;overflow:hidden;font-family:-apple-syst
 .bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:1;z-index:0;background:#e8d5c4;filter:none!important;mix-blend-mode:normal!important}
 .bg.on{opacity:1!important}
 
-#sakuraShade{position:fixed;inset:0;z-index:3;background:rgba(255,150,190,.14);opacity:0;transition:opacity 1.2s;pointer-events:none}
+#sakuraShade{position:fixed;inset:0;z-index:3;background:rgba(255,150,190,.06);opacity:0;transition:opacity 1.2s;pointer-events:none}
 #sakuraShade.on{opacity:1}
 #fig{position:fixed;z-index:21;left:0;bottom:82px;height:62vh;max-width:60vw;object-fit:contain;object-position:bottom;cursor:grab;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35));transition:left .55s cubic-bezier(.3,.8,.3,1),height .55s,bottom .55s,opacity .3s;user-select:none;-webkit-user-drag:none}
 #fig:active{cursor:grabbing}
@@ -246,9 +246,9 @@ if(e.key==='ArrowRight')goFig(curFig+1,true);if(e.key==='ArrowLeft')goFig(curFig
 if(e.key==='ArrowDown')goBg(curBg+1,true);if(e.key==='ArrowUp')goBg(curBg-1,true)});
 /* petals auto-float SLOW (Tony 2026-12-21 01:15 櫻花飄慢一點):
    fall ~0.26-0.68px/frame (was 0.7-1.8), sway/rotation halved,
-   spawn 230ms cap 44. No background music. */
+   spawn 700ms cap 14 (Tony 2026-12-21 03:12 櫻花再少一點太多了). No background music. */
 let sakuraOn=true;
-function toggleSakura(){sakuraOn=true;document.getElementById('sakuraShade').classList.add('on');for(let i=0;i<14;i++)petal(true);bub('花瓣慢慢飄🌸 我陪你看電視聊天。')}
+function toggleSakura(){sakuraOn=true;document.getElementById('sakuraShade').classList.add('on');for(let i=0;i<4;i++)petal(true);bub('花瓣慢慢飄🌸 我陪你看電視聊天。')}
 /* Living aquarium + window (Tony 2026-12-21 01:58): Meta AI generated rooms;
    Tony aquarium video yz0QZe_qI1k plays muted-autoplay-loop inside the tank glass,
    tap native controls for sound; window scenery breathes with sunlight + slow petals. */
@@ -405,10 +405,10 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener('resize',rs);
 function spawn(x,y,n){for(let i=0;i<n;i++)parts.push({k:'dust',x,y,vx:(Math.random()-.5)*1.2,vy:-.4-Math.random(),r:2+Math.random()*3,a:1})}
 function petal(anywhere){parts.push({k:'petal',x:Math.random()*W,y:anywhere?Math.random()*H:-16,
-vx:-.12-Math.random()*.32,vy:.26+Math.random()*.42,r:5+Math.random()*7,
-rot:Math.random()*6.28,vr:(Math.random()-.5)*.022,ph:Math.random()*6.28,a:.55+Math.random()*.45})}
+vx:-.12-Math.random()*.32,vy:.26+Math.random()*.42,r:4+Math.random()*5,
+rot:Math.random()*6.28,vr:(Math.random()-.5)*.022,ph:Math.random()*6.28,a:.35+Math.random()*.35})}
 setInterval(()=>{if(false)spawn(Math.random()*W,H+10,1)},240);
-setInterval(()=>{if(sakuraOn&&!reduced&&parts.filter(p=>p.k==='petal').length<44)petal(false)},230);
+setInterval(()=>{if(sakuraOn&&!reduced&&parts.filter(p=>p.k==='petal').length<14)petal(false)},700);
 (function loop(){cx.clearRect(0,0,W,H);parts=parts.filter(p=>p.a>0&&p.y<H+30);
 for(const p of parts){
 if(p.k==='petal'){p.ph+=.014;p.x+=p.vx+Math.sin(p.ph)*.5;p.y+=p.vy;p.rot+=p.vr;
@@ -421,5 +421,5 @@ cx.fillStyle='rgba(255,240,247,.85)';cx.fill();cx.restore();continue}
 p.x+=p.vx+Math.sin(p.y/40)*.6;p.y+=p.vy;p.a-=.008;
 cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fillStyle=`rgba(255,170,200,${p.a*.8})`;cx.fill()}
 cx.globalAlpha=1;requestAnimationFrame(loop)})();
-document.getElementById('sakuraShade').classList.add('on');for(let i=0;i<18;i++)petal(true);
+document.getElementById('sakuraShade').classList.add('on');for(let i=0;i<5;i++)petal(true);
 </script></body></html>
