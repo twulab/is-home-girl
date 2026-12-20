@@ -173,7 +173,7 @@ body.tvon:not(.chathide) #chatToggle{bottom:calc(env(safe-area-inset-bottom) + 6
 </style></head><body>
 <img class="bg on" id="bgA" src="https://is-home.pages.dev/assets/room-00-c.jpg" alt="">
 <div id="sakuraShade"></div>
-<div id="tv" style="display:none" aria-hidden="true"><div id="tvFrame"><div id="tvScreen"></div><span id="tvLogo">iˢ</span><div id="tvbar"><button type="button" id="tvFly" aria-label="電視飛出來／放回牆上" title="Pop out" hidden>⤢</button><button type="button" id="tvLink" aria-expanded="false" aria-label="換影片" title="換影片">🔗</button><button type="button" id="tvHide" aria-label="收起電視" title="收起電視">✕</button></div></div><form id="tvBar" autocomplete="off" hidden><input id="tvUrl" inputmode="url" placeholder="Paste YouTube link" aria-label="影片或音樂網址"><button type="submit" id="tvPlay" aria-label="播放">▶</button></form><div id="tvGrab" role="button" aria-label="拖曳移動電視（點兩下回原位）" title="Drag to move · double-tap to reset"></div></div><button id="tvShow">📺 TV</button><img id="fig" alt="iˢ" draggable="false"><canvas id="fx"></canvas>
+<div id="tv" style="display:none" aria-hidden="true"><div id="tvFrame"><div id="tvScreen"></div><span id="tvLogo">iˢ</span><div id="tvbar"><button type="button" id="tvFly" aria-label="電視飛出來／放回牆上" title="Pop out" hidden>⤢</button><button type="button" id="tvPause" aria-label="暫停影片" title="暫停／恢復">⏸</button><button type="button" id="tvLink" aria-expanded="false" aria-label="換影片" title="換影片">🔗</button><button type="button" id="tvHide" aria-label="收起電視" title="收起電視">✕</button></div></div><form id="tvBar" autocomplete="off" hidden><input id="tvUrl" inputmode="url" placeholder="Paste YouTube link" aria-label="影片或音樂網址"><button type="submit" id="tvPlay" aria-label="播放">▶</button></form><div id="tvGrab" role="button" aria-label="拖曳移動電視（點兩下回原位）" title="Drag to move · double-tap to reset"></div></div><button id="tvShow">📺 TV</button><img id="fig" alt="iˢ" draggable="false"><canvas id="fx"></canvas>
 <div id="top"><div id="logo">i<b>ˢ</b> Home</div></div>
 <div id="aqua" aria-hidden="true"></div><div id="chat"></div>
 <div id="bar"><input id="inp" placeholder="跟 iˢ 說點什麼…"><button id="send">傳送</button></div><button id="chatToggle" aria-label="顯示／隱藏對話框" title="對話框">💬</button>
@@ -191,7 +191,7 @@ while(chat.children.length>14)chat.firstChild.remove();chat.scrollTop=chat.scrol
 function labels(){}
 const AQUA_IDX=24,WINDOW_IDX=25,POOL_IDX=22;
 function bgSrc(i){const b=BGS[wrap(i,BGS.length)];return b.living==='aqua'?AQUA_BG:b.living==='window'?WINDOW_BG:'https://is-home.pages.dev/assets/'+b.file}
-function goBg(i,talk){const prev=curBg;curBg=wrap(i,BGS.length);const living=BGS[curBg].living||'';
+function goBg(i,talk){const prev=curBg;curBg=wrap(i,BGS.length);if(curBg!==prev&&typeof pauseTV==='function')pauseTV();const living=BGS[curBg].living||'';
 window.__living=living;document.body.classList.toggle('living-aqua',living==='aqua');document.body.classList.toggle('living-window',living==='window');
 $('bgA').style.transform='';
 const src=bgSrc(curBg);
@@ -289,17 +289,25 @@ try{const _sc=new URLSearchParams(location.search).get('scene');if(_sc==='aquari
 const DEFAULT_TV='bm58H0Rqt_s'; /* Tony fixed video, same as cards/Claude */
 function ytId(u){const m=String(u).match(/(?:youtube\.com\/(?:watch\?[^#]*v=|shorts\/|live\/|embed\/)|youtu\.be\/)([\w-]{6,})/);return m?m[1]:null}
 let curTvId=DEFAULT_TV;
-function createTV(id,alive){curTvId=id;
+function createTV(id,alive){curTvId=id;if(typeof setTvPaused==='function')setTvPaused(false);
 const scr=$('tvScreen');scr.textContent='';
 if(BLOCKED_EMBED.has(id)){scr.innerHTML='<a class="ytblocked" href="https://youtu.be/'+id+'" target="_blank" rel="noopener">▶ 開影片</a>';return}
 const f=document.createElement('iframe');
-f.src='https://www.youtube-nocookie.com/embed/'+id+'?'+(alive?'autoplay=1&mute=1&loop=1&playlist='+id+'&':'')+'playsinline=1&rel=0&fs=0&modestbranding=1&iv_load_policy=3';
+f.src='https://www.youtube-nocookie.com/embed/'+id+'?'+(alive?'autoplay=1&mute=1&loop=1&playlist='+id+'&':'')+'enablejsapi=1&playsinline=1&rel=0&fs=0&modestbranding=1&iv_load_policy=3';
 f.title='YouTube 影片';f.allow='autoplay; encrypted-media; picture-in-picture';f.referrerPolicy='strict-origin-when-cross-origin';
 scr.append(f)}
 function openTV(id,alive){document.body.style.setProperty('--tvgap',(innerHeight>760?14:8)+'px');$('tv').style.display='';$('tv').setAttribute('aria-hidden','false');$('tvShow').style.display='none';document.body.classList.add('tvon');createTV(id||curTvId,alive);tvMode='wall';tvSetMode()}
 /* Fish-tank TV: same wall logic as living room, aquarium video inside the tank */
 function openFishTank(){document.body.classList.remove('poolview');document.body.classList.add('fishtank');$('tvLogo').textContent='🐠 iˢ 水族箱';openTV(AQUA_VIDEO,true)}
 function openPoolView(){document.body.classList.remove('fishtank');document.body.classList.add('poolview');$('tvLogo').textContent='🏊 iˢ 泳池';openTV(POOL_VIDEO,true)}
+let tvPaused=false;
+function tvCmd(func){const f=$('tvScreen').querySelector('iframe');if(f&&f.contentWindow){try{f.contentWindow.postMessage(JSON.stringify({event:'command',func:func,args:[]}),'https://www.youtube-nocookie.com');return true}catch(e){}}return false}
+function setTvPaused(v){tvPaused=v;const b=$('tvPause');if(b){b.textContent=v?'▶':'⏸';b.setAttribute('aria-label',v?'恢復播放':'暫停影片')}}
+function pauseTV(){if(tvCmd('pauseVideo'))setTvPaused(true)}
+function resumeTV(){if(tvCmd('playVideo'))setTvPaused(false)}
+$('tvPause').onclick=()=>{tvPaused?resumeTV():pauseTV()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseTV()});
+addEventListener('pagehide',pauseTV);
 function closeTV(){$('tv').style.display='none';$('tv').setAttribute('aria-hidden','true');$('tvShow').style.display='block';document.body.classList.remove('tvon');document.body.classList.remove('tvwall');document.body.classList.remove('fishtank');document.body.classList.remove('poolview');$('tvLogo').textContent='iˢ';tvLinkForm(false);paintWallBg(false);setTimeout(()=>{if(!document.body.classList.contains('tvon'))$('tvScreen').textContent=''},450)}
 function playTV(u){const id=ytId(u)||(/^[\w-]{6,}$/.test(String(u).trim())?String(u).trim():null);
 if(!id){bub('這個連結我看不懂📺 貼 YouTube 連結給我，我放電視陪你聽🎵');return}
