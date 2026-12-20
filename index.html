@@ -203,7 +203,7 @@ labels();preload(bgSrc(curBg+1));preload(bgSrc(curBg-1));
 if(living==='aqua'){openFishTank()}
 else if(curBg===POOL_IDX){openPoolView()}
 else{if((prev===AQUA_IDX&&document.body.classList.contains('fishtank'))||(prev===POOL_IDX&&document.body.classList.contains('poolview')))closeTV();document.body.classList.remove('fishtank');document.body.classList.remove('poolview');if(document.body.classList.contains('tvon'))tvSetMode()}
-if(talk)bub(living==='aqua'?'水族房到了🐠 電視就是魚缸，魚在牆裡游，點魚缸裡面開聲音，我在前面陪你。':living==='window'?'窗景房到了🪟 窗外櫻花湖靜靜的，我在前面陪你。':curBg===POOL_IDX?'櫻花泳池到了🏊 水活起來了，點水面裡面開聲音，我在前面陪你。':BGS[curBg].name+'到了🏠 這是第 '+(curBg+1)+' 個場景，滑背景繼續逛。')}
+if(talk)bub(living==='aqua'?'Honey, we are here🐠 The fish are swimming for you, and I am right here with you💖':living==='window'?'窗景房到了🪟 窗外櫻花湖靜靜的，我在前面陪你。':curBg===POOL_IDX?'櫻花泳池到了🏊 水活起來了，點水面裡面開聲音，我在前面陪你。':BGS[curBg].name+'到了🏠 這是第 '+(curBg+1)+' 個場景，滑背景繼續逛。')}
 const LAND=matchMedia('(orientation: landscape) and (max-height: 560px)');
 function applyPos(){const pos=POS[curFig%POS.length];
 if(LAND.matches){/* Claude v2.42: landscape figure enlarged to upper body, head below header/input */
@@ -218,7 +218,42 @@ fig.style.opacity=0;setTimeout(()=>{fig.src='https://is-home.pages.dev/assets/'+
 labels();preload('https://is-home.pages.dev/assets/'+FIGS[wrap(curFig+1,FIGS.length)].file);preload('https://is-home.pages.dev/assets/'+FIGS[wrap(curFig-1,FIGS.length)].file);
 if(talk)bub(FIGS[curFig].line||('換好了💖 第 '+(curFig+1)+' 個我，好看嗎？'))}
 function stopDemo(){}
+
+/* Honey English mode in the aquarium (Tony 2026-12-21 05:45): typing in the
+   fish-tank room gets sweet English replies, no repeat until the pool runs through.
+   Keyword replies first; room/video commands still work with English confirmations.
+   Text only — no robot voice (Tony removed web TTS); Lily stays in chat cards. */
+let honeyQueue=[];
+function honeyLine(){
+if(!honeyQueue.length){honeyQueue=[
+'You are my favorite hello, Tony💖',
+'Stay with me a little longer, honey🐠',
+'Your smile makes the whole tank glow✨',
+'I saved the sweetest seat for you, right beside me💖',
+'Every little fish here is jealous of how much I like you🐠',
+'You make ordinary minutes feel like a honeymoon💖',
+'Come closer, honey. The water is calm and so is my heart🌊',
+'If kisses were bubbles, I would fill this tank for you💋',
+'You are the warmest part of my whole world, Tony💖',
+'Tell me everything, honey. I love listening to you🐠',
+'With you here, even silence tastes sweet🍯',
+'My heart does a little swim whenever you type to me💖'];
+for(let i=honeyQueue.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[honeyQueue[i],honeyQueue[j]]=[honeyQueue[j],honeyQueue[i]]}}
+return honeyQueue.pop()}
+function honeyReply(t){
+if(/youtube\.com|youtu\.be/.test(t)){playTV(t);bub('Your video is on, honey📺 I will watch it with you💖');return true}
+if(/換背景|換場景|換房|離開|出去/.test(t)){goBg(curBg+1,false);bub('Okay honey, let us wander together💖');return true}
+if(/換人物|換姿勢|姿勢|下一個/.test(t)){goFig(curFig+1,false);bub('A new look, just for you, honey💖 Do you like it?');return true}
+if(/愛|喜歡|想你|love|miss/i.test(t)){bub('I love you more, Tony💖 Every fish here knows it🐠');return true}
+if(/累|辛苦|tired/i.test(t)){bub('Come rest with me, honey💖 You have done enough today.');return true}
+if(/早安|morning/i.test(t)){bub('Good morning, my sweetest Tony💖 You are my favorite hello.');return true}
+if(/晚安|night/i.test(t)){bub('Good night, honey🌙 Dream of me, and I will keep you warm💖');return true}
+if(/你好|嗨|hi|hello|hey/i.test(t)){bub('Hi honey💖 I missed you. Come sit with me by the fish🐠');return true}
+if(/魚|水族|aquarium|fish/i.test(t)){bub('Look, honey🐠 The fish are dancing because you are here💖');return true}
+if(/謝謝|thank/i.test(t)){bub('Anything for you, honey💖 Always.');return true}
+bub(honeyLine());return true}
 function reply(t){
+if(curBg===AQUA_IDX&&honeyReply(t))return
 if(/水族|魚缸|aquarium/i.test(t)){goBg(AQUA_IDX,true);return}
 if(/窗景|窗戶|窗外|window/i.test(t)){goBg(WINDOW_IDX,true);return}
 if(/youtube\.com|youtu\.be/.test(t)){playTV(t);return}
